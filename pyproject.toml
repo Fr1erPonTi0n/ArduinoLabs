@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Приложение для аппаратно-программного комплекса для обучения основам электроники и управления устройствами в основной школе"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSES/*"]
+license-files = ["LICENSE", "LICENSES/*"]
 requires-python = ">=3.11"
 dependencies = []
 
