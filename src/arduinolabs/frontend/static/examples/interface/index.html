@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArduinoLabs — примеры интерфейса</title>
+  <link rel="stylesheet" href="../../vendor/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../vendor/blockly/blockly_compressed.js"></script>
+  <script defer src="../../vendor/blockly/blocks_compressed.js"></script>
+  <script defer src="../../vendor/blockly/msg/ru.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="lessons.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">ArduinoLabs <span>Учимся управлять устройствами</span></div>
+    <nav aria-label="Основное меню">
+      <button class="nav-link active" data-page="dashboard" aria-current="page">Панель стенда</button>
+      <button class="nav-link" data-page="editor">Блочный редактор</button>
+      <button class="nav-link" data-page="lab">Лабораторная работа</button>
+      <button class="nav-link" data-page="teacher">Кабинет преподавателя</button>
+      <button class="nav-link" data-page="catalog">Справочник</button>
+    </nav>
+  </header>
+
+  <aside class="session-bar" aria-label="Состояние и управление сеансом">
+    <div><strong>● Стенд «Учебный № 1»</strong><span>Демонстрация · оборудование не подключено</span></div>
+    <div id="session-state" role="status">Режим наблюдения · управляет Анна</div>
+    <div class="session-actions">
+      <button id="request-session" class="btn btn-primary">Запросить сеанс</button>
+      <button id="stop" class="btn btn-danger">■ Стоп</button>
+    </div>
+  </aside>
+
+  <main>
+    <div id="message" class="notice" role="status" aria-live="polite">Вы наблюдаете за стендом. Нажмите «Запросить сеанс», чтобы попробовать управление.</div>
+
+    <section id="dashboard" class="screen" aria-labelledby="dashboard-title">
+      <div class="page-heading"><h1 id="dashboard-title">Панель стенда</h1><button id="release-session" class="btn btn-outline-secondary" data-control>Передать управление</button></div>
+      <div class="module-grid" id="modules"></div>
+    </section>
+
+    <section id="editor" class="screen" hidden aria-labelledby="editor-title">
+      <div class="page-heading"><h1 id="editor-title">Блочный редактор</h1></div>
+      <div class="editor-toolbar">
+        <button id="run" class="btn btn-primary" data-control>▶ Запустить</button>
+        <span id="save-state" role="status">Программа сохраняется автоматически</span>
+      </div>
+      <div id="editor-lock" class="notice">Режим наблюдения: блоки можно просматривать, но нельзя изменять.</div>
+      <div id="blockly-editor" aria-label="Рабочая область программы"></div>
+    </section>
+
+    <section id="lab" class="screen" hidden aria-labelledby="lab-title">
+      <div class="page-heading"><h1 id="lab-title">Лабораторные работы</h1><label class="work-picker">Работа<select id="lesson-select" class="form-select"></select></label></div>
+      <div class="lesson-layout">
+        <aside class="card-box lesson-sidebar">
+          <h2 id="lesson-name"></h2>
+          <p id="lesson-progress"></p>
+          <progress id="lesson-progress-bar" max="100" value="0" aria-label="Прогресс работы"></progress>
+          <nav id="lesson-steps" aria-label="Шаги лабораторной работы"></nav>
+        </aside>
+        <article class="card-box lesson-content">
+          <div id="step-position" class="step-meta"></div>
+          <h2 id="step-title" tabindex="-1"></h2>
+          <div id="step-body" class="lesson-text"></div>
+          <div id="step-answer"></div>
+          <div id="step-feedback" class="notice" role="status" hidden></div>
+          <div class="lesson-actions">
+            <button id="previous-step" class="btn btn-outline-secondary">Назад</button>
+            <button id="submit-step" class="btn btn-primary" data-control>Проверить</button>
+            <button id="next-step" class="btn btn-outline-primary">Далее</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="teacher" class="screen" hidden aria-labelledby="teacher-title">
+      <h1 id="teacher-title">Кабинет преподавателя</h1>
+      <div class="teacher-layout">
+        <article class="card-box">
+          <div class="builder-heading"><h2>Конструктор лабораторной работы</h2><button id="new-lesson" class="btn btn-outline-primary" type="button">Новая работа</button></div>
+          <form id="lesson-builder">
+            <label for="work-title">Название работы</label><input id="work-title" class="form-control mb-3" maxlength="100" placeholder="Например: Мой первый светофор">
+            <label for="work-goal">Цель работы</label><textarea id="work-goal" class="form-control mb-3" maxlength="1000" rows="2"></textarea>
+            <label for="work-modules">Необходимые модули</label><input id="work-modules" class="form-control mb-4" maxlength="300" placeholder="Например: светодиод RGB, слот D1">
+            <h3>Шаги работы</h3>
+            <div id="builder-steps"></div>
+            <button id="add-lesson-step" class="btn btn-outline-primary mt-3" type="button">+ Добавить шаг</button>
+            <div class="builder-actions mt-4">
+              <button class="btn btn-outline-secondary" type="submit" value="draft">Сохранить черновик</button>
+              <button class="btn btn-primary" type="submit" value="publish">Опубликовать работу</button>
+            </div>
+            <div id="builder-feedback" class="notice mt-3" role="status" hidden></div>
+          </form>
+        </article>
+        <div>
+          <article class="card-box mb-4"><h2>Мои работы</h2><div id="teacher-lessons"></div></article>
+          <article class="card-box"><h2>Очередь доступа</h2><ol id="queue"></ol><button id="grant-session" class="btn btn-outline-primary">Передать сеанс следующему</button></article>
+        </div>
+      </div>
+      <article class="card-box mt-4"><h2>Результаты работ</h2><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Ученик</th><th>Работа</th><th>Результат</th></tr></thead><tbody id="results"></tbody></table></div></article>
+    </section>
+
+    <section id="catalog" class="screen" hidden aria-labelledby="catalog-title">
+      <h1 id="catalog-title">Справочник компонентов</h1>
+      <div id="catalog-items" class="module-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
