@@ -2,17 +2,12 @@
 
 Приложение для аппаратно-программного комплекса для обучения основам электроники и управления устройствами в основной школе.
 
-Проект распространяется по лицензии [MIT](LICENSE).
-Лицензии сторонних библиотек также находятся в папке `LICENSES/`.
 
-## Библиотеки 
+## Лицензия
 
-- Blockly 13.5.1
-- Bootstrap 5.3.9 (локальные CSS и JS, без CDN).
+Исходный код ArduinoLabs распространяется по лицензии [MIT](LICENSE).
+Copyright (c) 2026 ArduinoLabs contributors.
 
-## Примеры интерфейса
-
-Пять демонстрационных экранов: [examples/interface/index.html](src/arduinolabs/frontend/static/examples/interface/index.html).
-Откройте файл в браузере без сервера. [Описание и ограничения](src/arduinolabs/frontend/static/examples/interface/README.md).
-
-
+Проект использует сторонние библиотеки, распространяемые под их собственными лицензиями:
+- [Blockly 13.5.1](LICENSES/Blockly-LICENSE)
+- [Bootstrap 5.3.9](LICENSES/Bootstrap-LICENSE)
