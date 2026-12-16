@@ -235,7 +235,7 @@ copilot
 .copilot
 
 # PlatformIO
-.pio/Ы
+.pio/
 
 .DS_Store
 Thumbs.db
